@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><%= pageTitle %> | SnowPro</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Navbar (Same as other pages) -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-logo">❄️ SnowPro</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/services">Services</a>
+            <a href="/contact">Contact</a>
+            <a href="/quote" class="btn btn-primary nav-quote">Get Quote</a>
+            <button id="darkModeToggle"class="btn btn-outline dark-toggle">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Detail Page Content -->
+<section style="padding-top: 60px; padding-bottom: 60px;">
+    <div class="container" style="max-width: 800px; text-align: center;">
+        
+        <span style="font-size: 50px;">⚡</span>
+        <h1 style="margin-bottom: 10px;"><%= service.title %></h1>
+        <p style="color: #0ea5e9; font-weight: bold; font-size: 20px;"><%= service.price %></p>
+        
+        <hr style="border: none; border-top: 1px solid #ddd; margin: 30px 0;">
+
+        <div style="text-align: left; background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+            <p style="font-size: 16px; line-height: 1.6;"><%= service.desc %></p>
+            
+            <h3>What's Included:</h3>
+            <ul style="padding-left: 20px; color: #475569;">
+                <% service.list.forEach(item => { %>
+                    <li><%= item %></li>
+                <% }) %>
+            </ul>
+        </div>
+
+        <div style="margin-top: 40px; display: flex; gap: 15px; justify-content: center;">
+            <a href="/quote" class="btn btn-primary">Request Quote</a>
+            <a href="/" class="btn btn-outline">Back Home</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer -->
+<footer style="background: #1e293b; color: white; padding: 40px 0; text-align: center;">
+    <p>© 2025 SnowPro</p>
+</footer>
+<script>
+const darkToggle = document.querySelector('#darkModeToggle');
+const isDarkMode = localStorage.getItem('darkMode') === 'enabled';
+
+if (isDarkMode) {
+    document.body.classList.add('dark');
+    darkToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+}
+
+darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+
+    if(document.body.classList.contains('dark')) {
+        localStorage.setItem('darkMode', 'enabled');
+        darkToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+    } else {
+        localStorage.setItem('darkMode', 'disabled');
+        darkToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Same shared navigation -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-logo">❄️ SnowPro</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/services" class="active">Services</a>
+            <a href="/contact">Contact</a>
+            <a href="/quote" class="btn  active">Get Quote</a>
+            <button id="darkModeToggle"class="btn btn-outline dark-toggle">
+    <i class="fa-solid fa-moon"></i>
+</button>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <p class="badge">Our Services</p>
+        <h1>Winter Property Protection You Can Count On</h1>
+        <p style="max-width: 700px; margin: 16px auto 0 auto; color:#475569">
+            We offer complete snow and ice management for residential and commercial properties.
+            No job is too big or too small.
+        </p>
+    </div>
+</section>
+
+<!-- All Services -->
+<section class="section">
+    <div class="container">
+
+        <div class="services-full-grid">
+
+            <div class="service-full-card">
+                <img src="https://picsum.photos/id/1072/600/300" alt="">
+                <h3>Driveway Plowing</h3>
+                <p>We clear your driveway before 7am on every snow day. We will never block your mailbox, and we will always clean up around your garage.</p>
+                <ul>
+                    <li>✅ All driveway sizes</li>
+                    <li>✅ Arrive before 7am</li>
+                    <li>✅ No damage to your lawn</li>
+                </ul>
+                <p class="price">Starting from $45 / visit</p>
+            </div>
+
+            <div class="service-full-card">
+                <img src="https://picsum.photos/id/1071/600/300" alt="">
+                <h3>Parking Lot Clearing</h3>
+                <p>Full commercial parking lot clearing and maintenance. We provide priority service for businesses and open 24/7 during snow events.</p>
+                <ul>
+                    <li>✅ 24/7 emergency response</li>
+                    <li>✅ ADA compliant sidewalk clearing</li>
+                    <li>✅ Daily status updates</li>
+                </ul>
+                <p class="price">Custom quotes available</p>
+            </div>
+
+            <div class="service-full-card">
+                <img src="https://picsum.photos/id/1074/600/300" alt="">
+                <h3>Sidewalk Shoveling</h3>
+                <p>Full manual shoveling of all walkways, paths, stairs and entrances. We do not use machines on sidewalks.</p>
+                <ul>
+                    <li>✅ 100% hand shoveled</li>
+                    <li>✅ Stairs and entrances included</li>
+                    <li>✅ City bylaw compliant</li>
+                </ul>
+                <p class="price">Starting from $25 / visit</p>
+            </div>
+
+            <div class="service-full-card">
+                <img src="https://picsum.photos/id/1070/600/300" alt="">
+                <h3>Ice Management & Salting</h3>
+                <p>Safe pet friendly de-icing and salting. We apply only after plowing is complete, and we never over apply.</p>
+                <ul>
+                    <li>✅ Pet safe salt only</li>
+                    <li>✅ Will not damage concrete</li>
+                    <li>✅ Applied only when needed</li>
+                </ul>
+                <p class="price">Starting from $15 / visit</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- Season Contracts -->
+<section class="section bg-light">
+    <div class="container">
+        <div class="section-header">
+            <p class="badge">Season Contracts</p>
+            <h2>No Surprises All Winter</h2>
+            <p style="margin-top: 16px; color:#475569">
+                Lock in your price for the entire winter. We come every time it snows. You never have to call us.
+                You will never get an unexpected bill.
+            </p>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h4>Residential Basic</h4>
+                <h3>$349</h3>
+                <p>Full season unlimited plowing</p>
+            </div>
+            <div class="pricing-card highlight">
+                <h4>⭐ Most Popular</h4>
+                <h3>$499</h3>
+                <p>Plow + Shovel + Salt</p>
+            </div>
+            <div class="pricing-card">
+                <h4>Commercial</h4>
+                <h3>Custom Quote</h3>
+                <p>Full property management</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Call to action -->
+<section class="cta">
+    <div class="container">
+        <h2>We are already booked for 50% of this season</h2>
+        <a href="/quote" class="btn btn-primary btn-large">Get Your Free Quote Now</a>
+    </div>
+</section>
+
+<!-- Shared Footer -->
+<footer>
+    <div class="container">
+        <p>© 2025 SnowPro Snow Removal. All rights reserved.</p>
+    </div>
+</footer>
+<script>
+const darkToggle = document.querySelector('#darkModeToggle');
+const isDarkMode = localStorage.getItem('darkMode') === 'enabled';
+
+if (isDarkMode) {
+    document.body.classList.add('dark');
+    darkToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+}
+
+darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+
+    if(document.body.classList.contains('dark')) {
+        localStorage.setItem('darkMode', 'enabled');
+        darkToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+    } else {
+        localStorage.setItem('darkMode', 'disabled');
+        darkToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
+    }
+});
+</script>
+</body>

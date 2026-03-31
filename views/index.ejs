@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-logo">❄️ SnowPro</div>
+        <!-- Find this part in index.ejs and change the hrefs -->
+          <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/services">Services</a>
+            <a href="/contact" class="glass">Contact</a>
+            <a href="/quote" class="btn active">Get Quote</a>
+            <button id="darkModeToggle"class="btn btn-outline dark-toggle">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+          </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-content">
+            <p class="badge">Licensed & Insured</p>
+            <h1>Fast, Reliable & Affordable Snow Removal Services</h1>
+            <p>We clear residential and commercial properties 24/7. Never worry about snow and ice again.</p>
+            <div class="hero-buttons">
+            <a href="/quote" class="btn  btn-primary">Get  FreeQuote</a>
+            <a href="/services" class="btn  btn-outline">Our Services</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://picsum.photos/id/1072/600/400" alt="Snow plow truck">
+        </div>
+    </div>
+</section>
+
+<!-- Stats Bar -->
+<section class="stats">
+    <div class="container stats-grid">
+        <div class="stat-card">
+            <h3>500+</h3>
+            <p>Projects Completed</p>
+        </div>
+        <div class="stat-card">
+            <h3>24/7</h3>
+            <p>Emergency Service</p>
+        </div>
+        <div class="stat-card">
+            <h3>99%</h3>
+            <p>Customer Satisfaction</p>
+        </div>
+        <div class="stat-card">
+            <h3>12+</h3>
+            <p>Years Experience</p>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about">
+    <div class="container about-grid">
+        <div class="about-images">
+            <img class="img-round" src="https://picsum.photos/id/1071/400/400" alt="">
+        </div>
+        <div class="about-content">
+            <p class="badge">About Us</p>
+            <h2>Your Trusted Snow And Ice Management Partner</h2>
+            <p>We are a local family owned business dedicated to keeping your property safe and accessible all winter long.</p>
+            <ul class="feature-list">
+                <li>✅ Fully Licensed and Insured</li>
+                <li>✅ Same day response</li>
+                <li>✅ Commercial and Residential</li>
+                <li>✅ De-icing and salting</li>
+            </ul>
+
+            <a href="/learn-more" class="btn btn-primary">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<!-- 🆕 Updated Our Services Section (Home Page) -->
+<section class="services">
+    <div class="container">
+        <div class="section-header">
+            <p class="badge">Our Services</p>
+            <h2>What We Do</h2>
+        </div>
+        <!-- Updated Links for Each Service Card -->
+<!-- Home Page > Services Section -->
+<div class="services-grid">
+    
+    <!-- Card 1 -->
+    <div class="service-card">
+        <h4>Driveway Plowing</h4>
+        <p>Clear before 7am daily.</p>
+        <!-- 🔽 Link Change Here 🔽 -->
+        <a href="/know-more/driveway" class="service-link">Know More →</a> 
+    </div>
+
+    <!-- Card 2 -->
+    <div class="service-card">
+        <h4>Parking Lot Clearing</h4>
+        <p>Commercial property care.</p>
+        <!-- 🔽 Link Change Here 🔽 -->
+        <a href="/know-more/commercial" class="service-link">Know More →</a>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="service-card">
+        <h4>Sidewalk Shoveling</h4>
+        <p>Hand shovel work only.</p>
+        <!-- 🔽 Link Change Here 🔽 -->
+        <a href="/know-more/sidewalk" class="service-link">Know More →</a>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="service-card">
+        <h4>Ice Management</h4>
+        <p>Pet friendly salting.</p>
+        <!-- 🔽 Link Change Here 🔽 -->
+        <a href="/know-more/ice" class="service-link">Know More →</a>
+    </div>
+
+</div>
+        <!-- 🆕 View All Services Button -->
+        <div style="text-align: center; margin-top: 48px;">
+            <a href="/services" class="btn btn-outline">View All Services</a>
+        </div>
+    </div>
+</section>
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p>© 2025 SnowPro Snow Removal. All rights reserved.</p>
+    </div>
+</footer>
+<script>
+const darkToggle = document.querySelector('#darkModeToggle');
+const isDarkMode = localStorage.getItem('darkMode') === 'enabled';
+
+if (isDarkMode) {
+    document.body.classList.add('dark');
+    darkToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+}
+
+darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+
+    if(document.body.classList.contains('dark')) {
+        localStorage.setItem('darkMode', 'enabled');
+        darkToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+    } else {
+        localStorage.setItem('darkMode', 'disabled');
+        darkToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
+    }
+});
+</script>
+</body>
+</html>

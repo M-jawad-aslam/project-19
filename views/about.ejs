@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-logo">❄️ SnowPro</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/About" style="color: #0ea5e9; font-weight: 700;">About</a>
+            <a href="/services">Services</a>
+            <a href="/contact">Contact</a>
+            <a href="/quote" class="btn  active">Get Quote</a>
+            <button id="darkModeToggle"class="btn btn-outline dark-toggle">
+    <i class="fa-solid fa-moon"></i>
+</button>
+        </div>
+    </div>
+</nav>
+
+<!-- About Hero -->
+<section class="hero" style="padding: 100px 0; text-align: center; background: #e0f2fe;">
+    <div class="container">
+        <p class="badge">Our Story</p>
+        <h1 style="max-width: 800px; margin: 20px auto;">Dedicated to keeping our community safe every winter</h1>
+        <p style="max-width: 600px; margin: 0 auto;">Founded in 2012, SnowPro started with one truck and a mission to provide reliable snow removal for our neighbors.</p>
+    </div>
+</section>
+
+<!-- Values Section -->
+<section class="about" style="background: white;">
+    <div class="container about-grid">
+        <div class="about-images">
+            <img class="img-round" src="https://picsum.photos/id/1070/500/500" alt="Our Team">
+        </div>
+        <div class="about-content">
+            <p class="badge">Why Choose Us</p>
+            <h2>Over 10 Years of Excellence</h2>
+            <p>We understand that snow isn't just an inconvenience; it's a safety hazard. That's why we invested in high-end GPS tracking for our fleet and 24/7 weather monitoring systems.</p>
+            
+            <div class="services-grid" style="grid-template-columns: 1fr 1fr; margin-top: 30px; gap: 15px;">
+                <div class="service-card" style="padding: 20px;">
+                    <h5>Reliability</h5>
+                    <p style="font-size: 13px;">We show up when we say we will, every time.</p>
+                </div>
+                <div class="service-card" style="padding: 20px;">
+                    <h5>Safety First</h5>
+                    <p style="font-size: 13px;">Full de-icing included in every commercial plan.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Story Section -->
+<section class="section">
+    <div class="container about-page-grid">
+        
+        <!-- Image Section -->
+        <div class="about-image-wrapper">
+            <img src="/img/1.jpg"
+                 alt="Professional Snow Removal" class="about-main-img">
+
+                    <!-- 🖼️ Image WITH 12+ Years Experience Badge -->
+        <div class="about-images" style="position: relative;">
+            <img class="img-round" src="https://images.unsplash.com/photo-1595206873758-b9b5e82d95c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="SnowPro Team Clearing Snow">
+            
+            <!-- 🆕 NEW: 12+ Years Experience Badge -->
+            <div class="experience-badge">
+                <div class="exp-number">12+</div>
+                <div class="exp-text">Years Of<br>Experience</div>
+            </div>
+        </div>
+        </div>
+
+<div class="about-content">
+    <p class="badge">Our Story</p>
+    <h2>Your Trusted Snow And Ice Management Partner</h2>
+
+    <p>
+        We are a local family owned and operated snow removal business, founded right here in 2013. 
+        We started with one truck and one driveway, and today we serve over 400 residential and 
+        commercial customers every winter.
+    </p>
+
+    <p>
+        We don't do landscaping. We don't do construction. We only do snow and ice management. 
+        That is all we do, and we do it better than anyone else.
+    </p>
+
+    <!-- 🆕 Stats Section -->
+    <div class="about-stats">
+
+        <div class="about-stat">
+            <h3>500+</h3>
+            <p>Happy Clients</p>
+        </div>
+
+        <div class="about-stat">
+            <h3>24/7</h3>
+            <p>Emergency Support</p>
+        </div>
+
+        <div class="about-stat">
+            <h3>99%</h3>
+            <p>Satisfaction Rate</p>
+        </div>
+    </div>
+
+    <ul class="feature-list">
+        <li>✅ Fully Licensed and Insured</li>
+        <li>✅ Same day response</li>
+        <li>✅ Commercial and Residential</li>
+        <li>✅ De-icing and salting</li>
+    </ul>
+
+            <a href="/quote" class="btn active">Get Quote</a>
+    
+</div>
+    </div>
+</section>
+<footer>    
+    <div class="container">
+        <p>© 2025 SnowPro Snow Removal. All rights reserved.</p>
+    </div>
+</footer>
+<script>
+const darkToggle = document.querySelector('#darkModeToggle');
+const isDarkMode = localStorage.getItem('darkMode') === 'enabled';
+
+if (isDarkMode) {
+    document.body.classList.add('dark');
+    darkToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+}
+
+darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+
+    if(document.body.classList.contains('dark')) {
+        localStorage.setItem('darkMode', 'enabled');
+        darkToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+    } else {
+        localStorage.setItem('darkMode', 'disabled');
+        darkToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
+    }
+});
+</script>
+</body>
+</html>
